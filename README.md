@@ -1,38 +1,4 @@
-# 🏢 Akfa Pro — Automated Window & Door Pricing Calculator
-
-**Akfa Pro** is a business-oriented automation system built to calculate exact manufacturing costs for PVC/Aluminum windows, doors, and partitions (vitraj/rom). Designed with a strict **QA-first mindset**, the engine enforces real-world business constraints, localized user interactions (Uzbek), and clean Object-Oriented architecture.
-
----
-
-## 🚀 Key Features
-
-* **Strict Input Validation & QA Guardrails:** 
-  * Enforces exact 9-digit Uzbekistan phone numbers (`+998` formatting) and blocks invalid string inputs.
-  * Protects dimensional inputs (`width` and `height` in meters) against negative numbers, zero values, and non-numeric strings (`try-except` error handling).
-* **Multi-Product Business Logic:**
-  * Supports **Windows** (*Deraza*), **Doors** (*Eshik*), and **Partitions** (*Vitraj / Rom*) with distinct base pricing per square meter.
-* **4 Color Variants & Price Surcharges:**
-  * `1` — **White** (*Oq*) — Base rate
-  * `2` — **Black / Wet Asphalt** (*Qora / Mokriy asfalt*) — `+200,000 UZS/m²`
-  * `3` — **Brown** (*Jigarrang / Yodviy*) — `+250,000 UZS/m²`
-  * `4` — **Golden Oak / Wood Lamination** (*Oltin dub*) — `+300,000 UZS/m²`
-* **5 Opening Mechanisms:**
-  * Supports standard outward/inward left and right openings (`O'ngga`, `Chapga`, `O'ngga ichkariga`, `Chapga ichkariga`) as well as complex tilt-and-turn hardware (`Slojniy` — `+150,000 UZS`).
-* **Localized UX (Uzbek):** Designed for real-world local customers and masters with dual input support (numeric selection or text keywords).
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-* **Language:** Python 3.x
-* **Architecture:** Object-Oriented Programming (`Intro` & `WindowCalculator` decoupled classes)
-* **Version Control:** Git / GitHub
-
----
-
-## 📂 Project Structure
-
-```text
-akfa-pro-bot2/
-├── oop.py          # Core OOP classes, validation engine, and pricing calculator
-└── README.md       # Project documentation and engineering roadmap
+🔍 WASP-2 (AI Button) — Multimodal & Deepfake AI-Detectorwasp-2.com (AI Button) loyihasi uchun ishlab chiqilgan AI-generated matn, rasm (deepfake) va videolarni aniqlovchi tizim.🤗 Hugging Face Model: Mirahror/wasp2-deepfake-detector1. Arxitektura va Tanlangan ModellarRasm va Deepfake v2 (WASP2DeepfakeDetector — Dual-Branch):RGB Tarmog‘i: facebook/convnext-tiny-224 (Apache-2.0) — obyekt tuzilishi va semantik xususiyatlarni ajratadi.Chastota va Tekstura Tarmog‘i (FrequencyTextureBranch): 2D FFT log-magnituda spektri + High-Pass (Laplacian / Checkerboard) qoldiq filtrlari — AI generatorlar qoldiradigan spektral to‘lqinlar va sun’iy teksturani ushlaydi.Matn (FacebookAI/xlm-roberta-base + LoRA/PEFT): 94 ta til (ingliz va rus tillari) uchun moslashtirilgan.Video (Frame-by-Frame): OpenCV orqali sekundiga 1 ta kadr ajratilib, rasm modeli orqali o‘rtacha AI ehtimolligi hisoblanadi.2. Datasetlar va AugmentatsiyaRasm / Deepfake v2 (6 000 ta, 50% Real / 50% AI):ethz/food101 (haqiqiy kamera suratlari)Hemg/AI-Generated-vs-Real-Images-DatasetsParveshiiii/AI-vs-RealAugmentatsiya: JPEG siqish (quality=50–92), tasodifiy resize va Gaussian Blur — ijtimoiy tarmoq siqishlariga chidamlilik uchun.Matn: iitolstykh/LLMTrace_classification (ingliz va rus tillari, 50% Human / 50% AI).3. Fine-tuning Natijalari (Oldin vs Keyin)ModelBosqichAccuracyPrecisionRecallF1-ScoreROC-AUCMatn (xlm-roberta-base + LoRA)Fine-tuning'dan oldin0.51500.51501.00000.6799—Fine-tuning'dan keyin0.78330.71780.95470.8194—Rasm / Deepfake v2 (Dual-Branch)Fine-tuning'dan oldin0.5086——0.59690.6196Fine-tuning'dan keyin0.95050.95850.92440.94120.99174. Ishga TushirishA) FastAPI Server (wasp-2.com kengaytmasi uchun)Hugging Face Hub dan wasp2_dualbranch_best.pt va preprocessor_config.json fayllarini loyiha papkasiga yuklab oling.Kutubxonalarni o‘rnating va serverni ishga tushiring:pip install fastapi uvicorn python-multipart httpx torch transformers pillow
+uvicorn api_server:app --host 0.0.0.0 --port 8000
+Swagger UI: http://127.0.0.1:8000/docsEndpointlar: GET /health, POST /predict/file, POST /predict/urlB) Streamlit Demo (app.py)pip install -r requirements.txt
+streamlit run app.py
